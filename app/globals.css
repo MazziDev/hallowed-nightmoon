@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --background: #05040f;
+  --foreground: #f0f7ff;
+  --accent: #7563ff;
+  --accent-soft: rgba(117, 99, 255, 0.2);
+  --glow: rgba(173, 216, 255, 0.5);
+  --surface: rgba(8, 12, 24, 0.68);
+}
+
+:root {
+  --night-void: var(--background);
+  --night-ink: #080c18;
+  --night-veil: rgba(8, 12, 24, 0.82);
+  --lunar-100: #f6f1ff;
+  --lunar-200: #d7d6ff;
+  --lunar-400: #9aa6ff;
+  --lunar-600: #5a62aa;
+  --lunar-veil: rgba(255, 255, 255, 0.06);
+  --starlight: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(117, 99, 255, 0.12), transparent 60%),
+      radial-gradient(circle at 80% 10%, rgba(15, 156, 252, 0.12), transparent 55%),
+      var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: rgba(117, 99, 255, 0.35);
+  color: var(--foreground);
+}
+
+.bg-night-void {
+  background-color: var(--night-void);
+}
+
+.bg-night-ink {
+  background-color: var(--night-ink);
+}
+
+.bg-night-veil {
+  background-color: var(--night-veil);
+}
+
+.text-lunar-100 {
+  color: var(--lunar-100);
+}
+
+.text-lunar-200 {
+  color: var(--lunar-200);
+}
+
+.text-lunar-400 {
+  color: var(--lunar-400);
+}
+
+.text-lunar-600 {
+  color: var(--lunar-600);
+}
+
+.border-night-veil {
+  border-color: var(--night-veil);
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px) saturate(130%);
+}
+
+.moon-glow {
+  box-shadow: 0 0 160px rgba(117, 99, 255, 0.2);
+}
+
+.nightmoon-gradient {
+  background: linear-gradient(140deg, rgba(117, 99, 255, 0.65), rgba(15, 156, 252, 0.6), rgba(7, 29, 64, 0.95));
+}
+
+.text-glow {
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slow-pan {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(2%, 1%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes particle-drift {
+  0% {
+    transform: translate3d(-10%, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(15%, -10%, 0) scale(1.3);
+    opacity: 0;
+  }
+}
